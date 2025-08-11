@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>تسجيل دخول وإعدادات + روابط</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background-color: #fff;
+    color: #000;
+    transition: background-color 0.3s, color 0.3s;
+  }
+  body.dark {
+    background-color: #121212;
+    color: #eee;
+  }
+  button, select {
+    padding: 10px 15px;
+    margin: 5px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  #loginSection, #settingsSection {
+    margin-bottom: 20px;
+  }
+  #userNameDisplay {
+    font-weight: bold;
+    margin-left: 10px;
+  }
+  #loginModal, #settingsModal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.6);
+    align-items: center;
+    justify-content: center;
+  }
+  #loginModal.active, #settingsModal.active {
+    display: flex;
+  }
+  .modalContent {
+    background: #fff;
+    color: #000;
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 300px;
+    width: 90%;
+  }
+  body.dark .modalContent {
+    background: #222;
+    color: #eee;
+  }
+  .closeBtn {
+    float: right;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  ul li a {
+    font-size: 20px; /* كبر حجم الخط */
+    font-weight: bold;
+    color: #0077cc;
+    text-decoration: none;
+  }
+  ul li a:hover {
+    text-decoration: underline;
+    color: #005999;
+  }
+</style>
+</head>
+<body>
+
+<!-- تسجيل دخول -->
+<div id="loginSection">
+  <button id="loginBtn">تسجيل دخول</button>
+  <span id="userNameDisplay" style="display:none;"></span>
+</div>
+
+<!-- إعدادات -->
+<div id="settingsSection">
+  <button id="openSettingsBtn">الإعدادات</button>
+</div>
+
+<!-- روابط ألعاب بسيطة -->
+<h2>روابط الألعاب</h2>
+<ul>
+  <li><a href="https://www.mediafire.com/file/uv3nawo3e43weyw/Tiny_Robots_Portal_Escape.apk/file" target="_blank">Tiny Robots Portal Escape</a></li>
+  <li><a href="https://www.mediafire.com/file/wvnjxgw4t3tjew6/GTA_SA.apk/file" target="_blank">GTA San Andreas</a></li>
+  <li><a href="https://www.mediafire.com/file/0y2b3m0wd3twtd0/TABS-Pocket-Edition-v1.0.83-full-apkvision.apk/file" target="_blank">TABS Pocket Edition</a></li>
+  <li><a href="https://www.mediafire.com/file/ei6n46f2fwm1acn/BADLAND_3.2.0.98_APKPure.xapk/file" target="_blank">BADLAND 3.2.0.98</a></li>
+  <li><a href="https://www.mediafire.com/file/g8krmjvuwo2vcth/Shadow-Fight-2-v2.41.7-MOD-GMA-%2528Getmodsapk.com%2529.apk/file" target="_blank">Shadow Fight 2 مود</a></li>
+</ul>
+
+<!-- روابط مودات -->
+<h2>روابط المودات</h2>
+<ul>
+  <li><a href="https://www.mediafire.com/file/9n1inll3c4r80wi/gtasa_OBB_ANDROJUNGLE.COM.zip/file" target="_blank">مود GTA SA OBB ANDROJUNGLE.COM</a></li>
+  <li><a href="https://www.mediafire.com/file/d3p8zo3064em2a0/%25D9%2585%25D9%2588%25D8%25AF_%25D9%2585%25D8%25AA%25D8%25AC%25D8%25B1_%25D8%25B4%25D8%25B1%25D8%25A7%25D8%25A1_%25D8%25A7%25D9%2584%25D8%25B3%25D9%258A%25D8%25A7%25D8%25B1%25D8%25A7%25D8%25AA_%25D9%2588%25D8%25A7%25D9%2584%25D8%25AF%25D8%25B1%25D8%25A7%25D8%25AC%25D8%25A7%25D8%25AA_%25D9%2588%25D8%25A7%25D9%2584%25D8%25B7%25D8%25A7%25D8%25A6%25D8%25B1%25D8%25A7%25D8%25AA_%25D9%2584%25D9%2584%25D8%25B9%25D8%25A8%25D8%25A9_gta_sa_%25D9%2584%25D9%2584%25D8%25A3%25D9%2586%25D8%25AF%25D8%25B1%25D9%2588%25D9%258A%25D8%25AF_%25D9%2581%25D9%258A_%25D9%2583%25D9%2584_%25D9%2585%25D9%2583%25D8%25A7%25D9%2586_.7z/file" target="_blank">مود متجر شراء السيارات والدراجات والطائرات GTA SA</a></li>
+  <li><a href="https://www.mediafire.com/file/c2xk9sukdmh79fk/%25D9%2585%25D9%2588%25D8%25AF_%25D8%25AD%25D8%25B1%25D9%2583%25D8%25A7%25D8%25AA_gta_v_%25D9%2585%25D9%2586_%25D9%2585%25D8%25A7%25D9%2587%25D8%25B1_4%25D9%2585%25D9%2588%25D8%25AF.zip/file" target="_blank">مود حركات GTA V</a></li>
+  <li><a href="https://www.mediafire.com/file/s1jygp5pay5n4yl/%25D9%2585%25D9%2588%25D8%25AF_%25D8%25A7%25D9%2584%25D8%25AC%25D9%2584%25D9%2588%25D8%25B3%252B%25D9%2585%25D9%2588%25D8%25AF_%25D8%25A7%25D9%2584%25D9%2586%25D9%2588%25D9%2585__%25D9%2585%25D9%2586_%25D8%25A7%25D9%2584%25D9%2585%25D8%25AD%25D8%25AA%25D8%25B1%25D9%2581_%25D8%25A8%25D8%25B1%25D9%25882.zip/file" target="_blank">مود الجلوس والنوم</a></li>
+  <li><a href="https://www.mediafire.com/file/2ge2h2yg3hb209h/%25D9%2585%25D9%2588%25D8%25AF_%25D8%25A7%25D9%2584%25D8%25A8%25D9%2586%25D8%25B2%25D9%258A%25D9%2586_%25D9%2581%25D9%258A_%25D9%2584%25D8%25B9%25D8%25A8%25D9%2587_gta_sa_%25D9%2584%25D9%2584%25D8%25A7%25D9%2586%25D8%25AF%25D8%25B1%25D9%2588%25D9%258A%25D8%25AF.zip/file" target="_blank">مود البنزين GTA SA</a></li>
+</ul>
+
+<!-- رابط التيك توك -->
+<a href="https://www.tiktok.com/@1i_s_h_ck3" target="_blank" style="display:inline-block; background:#69C9D0; color:#fff; padding:12px 20px; border-radius:8px; font-weight:bold; text-decoration:none; margin-top:20px;">
+  تابعني على تيك توك
+</a>
+
+<!-- مودال تسجيل الدخول -->
+<div id="loginModal" class="">
+  <div class="modalContent">
+    <span class="closeBtn" id="closeLogin">&times;</span>
+    <h3>تسجيل دخول</h3>
+    <input type="text" id="usernameInput" placeholder="اكتب اسمك هنا" />
+    <button id="submitLogin">دخول</button>
+  </div>
+</div>
+
+<!-- مودال الإعدادات -->
+<div id="settingsModal" class="">
+  <div class="modalContent">
+    <span class="closeBtn" id="closeSettings">&times;</span>
+    <h3>الإعدادات</h3>
+    <label>
+      اللغة: 
+      <select id="langSelect">
+        <option value="ar">العربية</option>
+        <option value="en">English</option>
+      </select>
+    </label>
+    <label>
+      الوضع الداكن: 
+      <input type="checkbox" id="darkModeToggle" />
+    </label>
+  </div>
+</div>
+
+<script>
+  const loginBtn = document.getElementById('loginBtn');
+  const loginModal = document.getElementById('loginModal');
+  const closeLogin = document.getElementById('closeLogin');
+  const submitLogin = document.getElementById('submitLogin');
+  const usernameInput = document.getElementById('usernameInput');
+  const userNameDisplay = document.getElementById('userNameDisplay');
+
+  const settingsBtn = document.getElementById('openSettingsBtn');
+  const settingsModal = document.getElementById('settingsModal');
+  const closeSettings = document.getElementById('closeSettings');
+
+  const langSelect = document.getElementById('langSelect');
+  const darkModeToggle = document.getElementById('darkModeToggle');
+
+  // فتح وغلق مودال تسجيل الدخول
+  loginBtn.onclick = () => {
+    loginModal.classList.add('active');
+  };
+  closeLogin.onclick = () => {
+    loginModal.classList.remove('active');
+  };
+
+  // تنفيذ تسجيل الدخول
+  submitLogin.onclick = () => {
+    const username = usernameInput.value.trim();
+    if(username){
+      userNameDisplay.textContent = username;
+      userNameDisplay.style.display = 'inline';
+      loginBtn.style.display = 'none';
+      loginModal.classList.remove('active');
+      usernameInput.value = '';
+    } else {
+      alert('اكتب اسم صالح!');
+    }
+  };
+
+  // فتح وغلق مودال الإعدادات
+  settingsBtn.onclick = () => {
+    settingsModal.classList.add('active');
+  };
+  closeSettings.onclick = () => {
+    settingsModal.classList.remove('active');
+  };
+
+  // تغيير اللغة - بسيط جداً: يعيد ترجمة عناوين ونصوص
+  langSelect.onchange = () => {
+    const lang = langSelect.value;
+    if(lang === 'ar'){
+      document.title = "تسجيل دخول وإعدادات + روابط";
+      loginBtn.textContent = 'تسجيل دخول';
+      settingsBtn.textContent = 'الإعدادات';
+    } else {
+      document.title = "Login, Settings & Links";
+      loginBtn.textContent = 'Login';
+      settingsBtn.textContent = 'Settings';
+    }
+  };
+
+  // تفعيل الوضع الداكن
+  darkModeToggle.onchange = () => {
+    if(darkModeToggle.checked){
+      document.body.classList.add('dark');
+    } else {
+      document.body.classList.remove('dark');
+    }
+  };
+</script>
+
+</body>
+</html>
